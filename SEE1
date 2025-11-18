@@ -1,0 +1,99 @@
+package CIE;
+
+public class Student {
+    public String usn, name;
+    public int sem;
+
+    public Student(String usn, String name, int sem) {
+        this.usn = usn;
+        this.name = name;
+        this.sem = sem;
+    }
+}
+
+package CIE;
+
+public class Internals extends Student {
+    public int[] internalMarks = new int[5];
+
+    public Internals(String usn, String name, int sem, int[] internalMarks) {
+        super(usn, name, sem);
+        for (int i = 0; i < 5; i++) {
+            this.internalMarks[i] = internalMarks[i];
+        }
+    }
+}
+
+package SEE;
+import CIE.Student;
+
+public class External extends Student {
+    public int[] seeMarks = new int[5];
+
+    public External(String usn, String name, int sem, int[] seeMarks) {
+        super(usn, name, sem);
+        for (int i = 0; i < 5; i++) {
+            this.seeMarks[i] = seeMarks[i];
+        }
+    }
+}
+
+import java.util.*;
+import CIE.*;
+import SEE.*;
+
+public class FinalMarks {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter number of students: ");
+        int n = sc.nextInt();
+
+        Internals[] internal = new Internals[n];
+        External[] external = new External[n];
+
+        for (int i = 0; i < n; i++) {
+            System.out.println("\nEnter details of Student " + (i+1));
+
+            System.out.print("USN: ");
+            String usn = sc.next();
+
+            System.out.print("Name: ");
+            String name = sc.next();
+
+            System.out.print("Semester: ");
+            int sem = sc.nextInt();
+
+           
+            int[] in = new int[5];
+            System.out.println("Enter 5 internal marks:");
+            for (int j = 0; j < 5; j++)
+                in[j] = sc.nextInt();
+
+         
+            int[] se = new int[5];
+            System.out.println("Enter 5 SEE marks:");
+            for (int j = 0; j < 5; j++)
+                se[j] = sc.nextInt();
+
+            internal[i] = new Internals(usn, name, sem, in);
+            external[i] = new External(usn, name, sem, se);
+        }
+
+        System.out.println("\n==== FINAL MARKS OF STUDENTS ====");
+        for (int i = 0; i < n; i++) {
+            System.out.println("\nStudent: " + internal[i].name + " (" + internal[i].usn + ")");
+            System.out.println("Semester: " + internal[i].sem);
+
+            System.out.println("Course\tInternal\tSEE\tFinal");
+            for (int j = 0; j < 5; j++) {
+                int finalMarks = internal[i].internalMarks[j] + external[i].seeMarks[j] / 2;
+                System.out.println((j+1) + "\t\t" + internal[i].internalMarks[j] +
+                        "\t\t" + external[i].seeMarks[j] +
+                        "\t\t" + finalMarks);
+            }
+        }
+
+        sc.close();
+    }
+}
